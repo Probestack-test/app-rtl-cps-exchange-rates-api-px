@@ -1,0 +1,452 @@
+{
+  "info" : {
+    "name" : "exchange-rates-api Postman Collection",
+    "description" : "Daily reference rates for payments, cards and statements.\n\nOpenAPI version: 1.1.0",
+    "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth" : {
+    "type" : "bearer",
+    "bearer" : [ {
+      "key" : "token",
+      "value" : "{{accessToken}}",
+      "type" : "string"
+    } ]
+  },
+  "variable" : [ {
+    "key" : "baseUrl",
+    "value" : "https://api.frankfurter.dev:443/v1/exchange-rates/v1",
+    "type" : "string",
+    "description" : "Override with the base URL of the deployed Apigee proxy."
+  }, {
+    "key" : "accessToken",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "base",
+    "value" : "",
+    "type" : "string",
+    "description" : "Base currency"
+  }, {
+    "key" : "symbols",
+    "value" : "",
+    "type" : "string",
+    "description" : "Currencies to return, separated by commas"
+  }, {
+    "key" : "date",
+    "value" : "",
+    "type" : "string",
+    "description" : "Date of the rates"
+  } ],
+  "item" : [ {
+    "name" : "Get the latest rates",
+    "request" : {
+      "method" : "GET",
+      "description" : "Get the latest rates\n\nResponses:\n- 200: Latest reference rates\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/latest?base={{base}}&symbols={{symbols}}",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "latest" ],
+        "query" : [ {
+          "key" : "base",
+          "value" : "sample",
+          "disabled" : true,
+          "description" : "Base currency"
+        }, {
+          "key" : "symbols",
+          "value" : "sample",
+          "disabled" : true,
+          "description" : "Currencies to return, separated by commas"
+        } ]
+      }
+    },
+    "response" : [ {
+      "name" : "200 Latest reference rates",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "Get the latest rates\n\nResponses:\n- 200: Latest reference rates\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/latest?base={{base}}&symbols={{symbols}}",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "latest" ],
+          "query" : [ {
+            "key" : "base",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Base currency"
+          }, {
+            "key" : "symbols",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Currencies to return, separated by commas"
+          } ]
+        }
+      },
+      "status" : "Latest reference rates",
+      "code" : 200,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"amount\":1,\"base\":\"USD\",\"date\":1798070400000,\"rates\":{}}"
+    }, {
+      "name" : "400 The request is not valid",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "Get the latest rates\n\nResponses:\n- 200: Latest reference rates\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/latest?base={{base}}&symbols={{symbols}}",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "latest" ],
+          "query" : [ {
+            "key" : "base",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Base currency"
+          }, {
+            "key" : "symbols",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Currencies to return, separated by commas"
+          } ]
+        }
+      },
+      "status" : "The request is not valid",
+      "code" : 400,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"code\":\"RATE_NOT_FOUND\",\"message\":\"No rates for this date\"}"
+    }, {
+      "name" : "401 Access token missing or expired",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "Get the latest rates\n\nResponses:\n- 200: Latest reference rates\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/latest?base={{base}}&symbols={{symbols}}",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "latest" ],
+          "query" : [ {
+            "key" : "base",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Base currency"
+          }, {
+            "key" : "symbols",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Currencies to return, separated by commas"
+          } ]
+        }
+      },
+      "status" : "Access token missing or expired",
+      "code" : 401,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"code\":\"RATE_NOT_FOUND\",\"message\":\"No rates for this date\"}"
+    }, {
+      "name" : "404 No rates for this request",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "Get the latest rates\n\nResponses:\n- 200: Latest reference rates\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/latest?base={{base}}&symbols={{symbols}}",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "latest" ],
+          "query" : [ {
+            "key" : "base",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Base currency"
+          }, {
+            "key" : "symbols",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Currencies to return, separated by commas"
+          } ]
+        }
+      },
+      "status" : "No rates for this request",
+      "code" : 404,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"code\":\"RATE_NOT_FOUND\",\"message\":\"No rates for this date\"}"
+    }, {
+      "name" : "429 Traffic limit reached",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "Get the latest rates\n\nResponses:\n- 200: Latest reference rates\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/latest?base={{base}}&symbols={{symbols}}",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "latest" ],
+          "query" : [ {
+            "key" : "base",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Base currency"
+          }, {
+            "key" : "symbols",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Currencies to return, separated by commas"
+          } ]
+        }
+      },
+      "status" : "Traffic limit reached",
+      "code" : 429,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"code\":\"RATE_NOT_FOUND\",\"message\":\"No rates for this date\"}"
+    }, {
+      "name" : "500 Unexpected error",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "Get the latest rates\n\nResponses:\n- 200: Latest reference rates\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/latest?base={{base}}&symbols={{symbols}}",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "latest" ],
+          "query" : [ {
+            "key" : "base",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Base currency"
+          }, {
+            "key" : "symbols",
+            "value" : "sample",
+            "disabled" : true,
+            "description" : "Currencies to return, separated by commas"
+          } ]
+        }
+      },
+      "status" : "Unexpected error",
+      "code" : 500,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"code\":\"RATE_NOT_FOUND\",\"message\":\"No rates for this date\"}"
+    } ]
+  }, {
+    "name" : "List the currencies",
+    "request" : {
+      "method" : "GET",
+      "description" : "List the currencies\n\nResponses:\n- 200: Supported currencies\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/currencies",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "currencies" ]
+      }
+    },
+    "response" : [ {
+      "name" : "200 Supported currencies",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "List the currencies\n\nResponses:\n- 200: Supported currencies\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/currencies",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "currencies" ]
+        }
+      },
+      "status" : "Supported currencies",
+      "code" : 200,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{}"
+    }, {
+      "name" : "400 The request is not valid",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "List the currencies\n\nResponses:\n- 200: Supported currencies\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/currencies",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "currencies" ]
+        }
+      },
+      "status" : "The request is not valid",
+      "code" : 400,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"code\":\"RATE_NOT_FOUND\",\"message\":\"No rates for this date\"}"
+    }, {
+      "name" : "401 Access token missing or expired",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "List the currencies\n\nResponses:\n- 200: Supported currencies\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/currencies",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "currencies" ]
+        }
+      },
+      "status" : "Access token missing or expired",
+      "code" : 401,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"code\":\"RATE_NOT_FOUND\",\"message\":\"No rates for this date\"}"
+    }, {
+      "name" : "404 No rates for this request",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "List the currencies\n\nResponses:\n- 200: Supported currencies\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/currencies",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "currencies" ]
+        }
+      },
+      "status" : "No rates for this request",
+      "code" : 404,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"code\":\"RATE_NOT_FOUND\",\"message\":\"No rates for this date\"}"
+    }, {
+      "name" : "429 Traffic limit reached",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "List the currencies\n\nResponses:\n- 200: Supported currencies\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/currencies",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "currencies" ]
+        }
+      },
+      "status" : "Traffic limit reached",
+      "code" : 429,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"code\":\"RATE_NOT_FOUND\",\"message\":\"No rates for this date\"}"
+    }, {
+      "name" : "500 Unexpected error",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "List the currencies\n\nResponses:\n- 200: Supported currencies\n- 400: The request is not valid\n- 401: Access token missing or expired\n- 404: No rates for this request\n- 429: Traffic limit reached\n- 500: Unexpected error",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/currencies",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ "currencies" ]
+        }
+      },
+      "status" : "Unexpected error",
+      "code" : 500,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"code\":\"RATE_NOT_FOUND\",\"message\":\"No rates for this date\"}"
+    } ]
+  }, {
+    "name" : "Get the rates of a past date",
+    "request" : {
+      "method" : "GET",
+      "description" : "Get the rates of a past date\n\nResponses:\n- 200: Rates of the date\n- 404: No rates for this date",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/:date",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ ":date" ],
+        "variable" : [ {
+          "key" : "date",
+          "value" : "sample",
+          "description" : "Date of the rates"
+        } ]
+      }
+    },
+    "response" : [ {
+      "name" : "200 Rates of the date",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "Get the rates of a past date\n\nResponses:\n- 200: Rates of the date\n- 404: No rates for this date",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/:date",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ ":date" ],
+          "variable" : [ {
+            "key" : "date",
+            "value" : "sample",
+            "description" : "Date of the rates"
+          } ]
+        }
+      },
+      "status" : "Rates of the date",
+      "code" : 200,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"amount\":1,\"base\":\"USD\",\"date\":1798070400000,\"rates\":{}}"
+    }, {
+      "name" : "404 No rates for this date",
+      "originalRequest" : {
+        "method" : "GET",
+        "description" : "Get the rates of a past date\n\nResponses:\n- 200: Rates of the date\n- 404: No rates for this date",
+        "header" : [ ],
+        "url" : {
+          "raw" : "{{baseUrl}}/:date",
+          "host" : [ "{{baseUrl}}" ],
+          "path" : [ ":date" ],
+          "variable" : [ {
+            "key" : "date",
+            "value" : "sample",
+            "description" : "Date of the rates"
+          } ]
+        }
+      },
+      "status" : "No rates for this date",
+      "code" : 404,
+      "_postman_previewlanguage" : "json",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json"
+      } ],
+      "body" : "{\"code\":\"RATE_NOT_FOUND\",\"message\":\"No rates for this date\"}"
+    } ]
+  } ]
+}
